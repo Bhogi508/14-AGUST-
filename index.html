@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Independence Day Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #004d00 0%, #006600 50%, #004d00 100%);
+            color: white;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Preloader/Gift Box Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .gift-box {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .ribbon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #f1c40f;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .click-text {
+            color: white;
+            margin-top: 30px;
+            font-size: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        
+        /* Main Content Styles */
+        #main-content {
+            display: none;
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .title-container {
+            margin: 30px 0 50px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .main-title {
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(to right, #f1c40f, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(243, 156, 18, 0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .name {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 3.5rem;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(243, 156, 18, 0.8);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Flags Styles */
+        .flags-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .flag {
+            width: 160px;
+            height: 100px;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: wave 3s infinite ease-in-out;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+        
+        .flag::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #006600 50%, white 50%);
+        }
+        
+        .flag::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: #f1c40f;
+            border-radius: 50%;
+        }
+        
+        /* Marquee Styles */
+        .marquee-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 51, 0, 0.8);
+            padding: 15px 0;
+            overflow: hidden;
+            z-index: 20;
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-size: 1.5rem;
+            color: #f1c40f;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 30;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .audio-controls button {
+            background: #f1c40f;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #006600;
+            font-size: 18px;
+        }
+        
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff; }
+            to { text-shadow: 0 0 15px #fff, 0 0 20px #f1c40f; }
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .flag {
+                width: 120px;
+                height: 75px;
+            }
+            
+            .gift-box {
+                width: 140px;
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+            
+            .name {
+                font-size: 1.8rem;
+            }
+            
+            .flags-container {
+                gap: 15px;
+            }
+            
+            .flag {
+                width: 100px;
+                height: 62px;
+            }
+            
+            .marquee {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader with Gift Box -->
+    <div id="preloader">
+        <div class="gift-box">
+            <div class="ribbon">🎀</div>
+        </div>
+        <div class="click-text">Click to Celebrate!</div>
+    </div>
+    
+    <!-- Main Content (hidden initially) -->
+    <div id="main-content">
+        <!-- Confetti Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+        
+        <!-- Audio Controls -->
+        <div class="audio-controls">
+            <button id="play-btn">▶️</button>
+            <button id="pause-btn">⏸️</button>
+        </div>
+        
+        <!-- Title Section -->
+        <div class="title-container">
+            <h1 class="main-title">Happy Independence Day</h1>
+            <h2 class="name">RumaN Raees</h2>
+        </div>
+        
+        <!-- Animated Flags -->
+        <div class="flags-container">
+            <div class="flag" style="--i:0"></div>
+            <div class="flag" style="--i:1"></div>
+            <div class="flag" style="--i:2"></div>
+            <div class="flag" style="--i:3"></div>
+            <div class="flag" style="--i:4"></div>
+        </div>
+        
+        <!-- Additional Flags for mobile -->
+        <div class="flags-container">
+            <div class="flag" style="--i:5"></div>
+            <div class="flag" style="--i:6"></div>
+            <div class="flag" style="--i:7"></div>
+        </div>
+    </div>
+    
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee">
+            Pakistan Zindabad – 14 August Mubarak – RumaN Raees &nbsp;&nbsp;&nbsp;&nbsp;
+            Pakistan Zindabad – 14 August Mubarak – RumaN Raees &nbsp;&nbsp;&nbsp;&nbsp;
+            Pakistan Zindabad – 14 August Mubarak – RumaN Raees &nbsp;&nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="anthem" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const preloader = document.getElementById('preloader');
+            const mainContent = document.getElementById('main-content');
+            const giftBox = document.querySelector('.gift-box');
+            const canvas = document.getElementById('confetti-canvas');
+            const audio = document.getElementById('anthem');
+            const playBtn = document.getElementById('play-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            
+            // Set canvas dimensions
+            function setupCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            setupCanvas();
+            window.addEventListener('resize', setupCanvas);
+            
+            // Gift box click event
+            giftBox.addEventListener('click', function() {
+                // Create confetti explosion
+                createConfetti();
+                
+                // Hide preloader with fade out
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                
+                // Show main content after a short delay
+                setTimeout(() => {
+                    mainContent.style.display = 'block';
+                    
+                    // Play audio
+                    audio.play().catch(e => console.log('Autoplay prevented:', e));
+                    
+                    // Start continuous confetti
+                    setInterval(createConfetti, 3000);
+                }, 500);
+            });
+            
+            // Audio controls
+            playBtn.addEventListener('click', () => audio.play());
+            pauseBtn.addEventListener('click', () => audio.pause());
+            
+            // Confetti function
+            function createConfetti() {
+                const ctx = canvas.getContext('2d');
+                const confettiCount = 150;
+                const colors = ['#f1c40f', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#ffffff'];
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = -20;
+                    const size = Math.random() * 10 + 5;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const speed = Math.random() * 5 + 2;
+                    const angle = Math.random() * Math.PI * 2;
+                    
+                    animateConfetti(ctx, x, y, size, color, speed, angle);
+                }
+            }
+            
+            // Animate confetti
+            function animateConfetti(ctx, x, y, size, color, speed, angle) {
+                let currentY = y;
+                let rotation = 0;
+                let rotationSpeed = (Math.random() - 0.5) * 0.2;
+                const gravity = 0.1;
+                let velocityY = speed;
+                let velocityX = Math.cos(angle) * speed * 0.5;
+                
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    ctx.save();
+                    ctx.translate(x, currentY);
+                    ctx.rotate(rotation);
+                    
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    
+                    // Draw different shapes for variety
+                    const shapeType = Math.floor(Math.random() * 3);
+                    switch(shapeType) {
+                        case 0: // Rectangle
+                            ctx.fillRect(-size/2, -size/2, size, size);
+                            break;
+                        case 1: // Circle
+                            ctx.arc(0, 0, size/2, 0, Math.PI * 2);
+                            ctx.fill();
+                            break;
+                        case 2: // Triangle
+                            ctx.moveTo(0, -size/2);
+                            ctx.lineTo(size/2, size/2);
+                            ctx.lineTo(-size/2, size/2);
+                            ctx.closePath();
+                            ctx.fill();
+                            break;
+                    }
+                    
+                    ctx.restore();
+                    
+                    // Update position
+                    currentY += velocityY;
+                    velocityY += gravity;
+                    x += velocityX;
+                    rotation += rotationSpeed;
+                    
+                    // Continue animation if confetti is still on screen
+                    if (currentY < canvas.height) {
+                        requestAnimationFrame(draw);
+                    }
+                }
+                
+                draw();
+            }
+        });
+    </script>
+</body>
+</html>
